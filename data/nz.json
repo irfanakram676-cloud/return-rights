@@ -1,0 +1,54 @@
+{
+  "name": "New Zealand",
+  "countries": ["NZ"],
+  "reviewed": "2026-12-28",
+  "changedMind": {
+    "right": false,
+    "summary": "The law gives no right to return something because of a change of mind.",
+    "notes": [
+      "If the shop's own returns policy allows it, that policy applies.",
+      "Laybys, door-to-door sales and telemarketing have a cooling-off period of their own."
+    ],
+    "sources": [
+      {
+        "title": "Consumer Protection NZ, Change of mind",
+        "url": "https://www.consumerprotection.govt.nz/general-help/common-consumer-issues/change-of-mind"
+      }
+    ]
+  },
+  "faulty": {
+    "right": true,
+    "limit": "The shop cannot set a cut-off date.",
+    "summary": "If the item is faulty, unsafe or not as described, the shop must repair, replace or refund it under the Consumer Guarantees Act.",
+    "notes": [
+      "Minor problem: the shop can choose which of the three to offer.",
+      "Serious problem: the customer can reject the item for a refund or a replacement.",
+      "It must cost the customer nothing and happen within a reasonable time."
+    ],
+    "sources": [
+      {
+        "title": "Consumer Protection NZ, Consumer Guarantees Act",
+        "url": "https://www.consumerprotection.govt.nz/general-help/consumer-laws/consumer-guarantees-act"
+      }
+    ]
+  },
+  "late": {
+    "right": true,
+    "limit": "Due by the date agreed, or within a reasonable time",
+    "summary": "The order must arrive when agreed. If no time was agreed, a reasonable time applies.",
+    "notes": [
+      "If the order does not arrive in time, the customer can claim a remedy under the Consumer Guarantees Act.",
+      "The customer deals with the shop that arranged the delivery, not with the courier."
+    ],
+    "sources": [
+      {
+        "title": "New Zealand Government, Complain about something you bought",
+        "url": "https://www.govt.nz/browse/consumer-rights-and-credit-record/how-to-complain/complain-about-something-you-bought/"
+      },
+      {
+        "title": "Consumer Protection NZ, Consumer Guarantees Act",
+        "url": "https://www.consumerprotection.govt.nz/general-help/consumer-laws/consumer-guarantees-act"
+      }
+    ]
+  }
+}

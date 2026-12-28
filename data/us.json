@@ -1,0 +1,50 @@
+{
+  "name": "United States",
+  "countries": ["US"],
+  "reviewed": "2026-12-28",
+  "changedMind": {
+    "right": false,
+    "summary": "There is no nationwide right to return an online order because of a change of mind.",
+    "notes": [
+      "The federal 3 day cooling-off rule does not cover sales made entirely online, by mail or by phone.",
+      "The shop's own returns policy applies. Some states give extra rights, so check the customer's state too."
+    ],
+    "sources": [
+      {
+        "title": "FTC, Buyer's Remorse: The Cooling-Off Rule",
+        "url": "https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help"
+      }
+    ]
+  },
+  "faulty": {
+    "right": true,
+    "limit": "How long depends on the state.",
+    "summary": "Every state has implied warranties, which mean a product must do what it is supposed to do.",
+    "notes": [
+      "In some states they last as long as 4 years.",
+      "A shop can rule them out with a written notice, or by selling the item \"as is\", where the state allows that.",
+      "A written warranty may cover more. The company may be allowed to fix the product before it gives a refund."
+    ],
+    "sources": [
+      {
+        "title": "FTC, Warranties",
+        "url": "https://consumer.ftc.gov/articles/warranties"
+      }
+    ]
+  },
+  "late": {
+    "right": true,
+    "days": 30,
+    "action": "ship",
+    "summary": "The shop must ship in the time it advertised. If it gave no time, it must ship within 30 days.",
+    "notes": [
+      "If it cannot, it must get the customer's agreement to the delay or refund the items it has not shipped."
+    ],
+    "sources": [
+      {
+        "title": "FTC, Mail, Internet, or Telephone Order Merchandise Rule",
+        "url": "https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule"
+      }
+    ]
+  }
+}

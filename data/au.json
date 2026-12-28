@@ -1,0 +1,59 @@
+{
+  "name": "Australia",
+  "countries": ["AU"],
+  "reviewed": "2026-12-28",
+  "changedMind": {
+    "right": false,
+    "summary": "The law gives no right to return something because of a change of mind.",
+    "notes": [
+      "If the shop has its own change of mind policy, it must follow it."
+    ],
+    "sources": [
+      {
+        "title": "ACCC, Repair, replace, refund, cancel",
+        "url": "https://www.accc.gov.au/business/problem-with-a-product-or-service-you-sold/repair-replace-refund-cancel"
+      }
+    ]
+  },
+  "faulty": {
+    "right": true,
+    "limit": "The shop cannot set a cut-off date.",
+    "summary": "If the item is faulty, unsafe or not as described, the customer can have it put right under the consumer guarantees.",
+    "notes": [
+      "Major problem: the customer chooses between a refund and a replacement.",
+      "Minor problem: the shop must fix it for free, and can offer a replacement or refund instead.",
+      "If the shop cannot or will not fix it within a reasonable time, the customer can get a refund or replacement, or have it fixed elsewhere and claim the cost.",
+      "Once the fault is confirmed, the shop pays back reasonable return costs. It must collect large or heavy items, or pay for the shipping."
+    ],
+    "sources": [
+      {
+        "title": "ACCC, Repair, replace, refund, cancel",
+        "url": "https://www.accc.gov.au/business/problem-with-a-product-or-service-you-sold/repair-replace-refund-cancel"
+      },
+      {
+        "title": "ACCC, Consumer rights and guarantees",
+        "url": "https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees"
+      }
+    ]
+  },
+  "late": {
+    "right": true,
+    "limit": "Due by the date the shop gave, or within a reasonable time",
+    "summary": "The shop must supply the order in the time it stated. If it stated none, a reasonable time applies.",
+    "notes": [
+      "If the shop still does not supply the order, the customer is entitled to their money back.",
+      "If something outside the shop's control causes the delay, the customer should first give it a chance to sort things out.",
+      "Problems with Australia Post or the courier are the shop's to solve."
+    ],
+    "sources": [
+      {
+        "title": "ACCC, Supplying products or services that are paid for",
+        "url": "https://www.accc.gov.au/business/selling-products-and-services/supplying-products-or-services-that-are-paid-for"
+      },
+      {
+        "title": "Tasmanian Government, Products missing or damaged in transit",
+        "url": "https://consumeraffairs.tas.gov.au/topics/products-services/problems/products/lost-damaged-transit"
+      }
+    ]
+  }
+}

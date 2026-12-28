@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" fill="#0e3a2c">
+  <style>
+    .b { font-weight: 600 }
+    .p { fill: #3b6351 }
+    .t { fill: #f3f9f2 }
+  </style>
+  <path fill="#d3e6d6" d="M0 0h1000v460H0z"/>
+  <text x="36" y="102" font-size="86" font-weight="800" textLength="600" lengthAdjust="spacingAndGlyphs">Can they return it?</text>
+  <path fill="#f3f9f2" stroke="#0e3a2c" stroke-width="2" d="M37 135h926v298H37z"/>
+  <path stroke="#0e3a2c" d="M37 226h926M418 135v91M690 135v91"/>
+  <g font-size="16" class="b">
+    <text x="66" y="165">Customer's country</text>
+    <text x="448" y="165">Has it arrived?</text>
+    <text x="720" y="165">Delivered on</text>
+    <text x="66" y="258">Changed their mind</text>
+  </g>
+  <g font-size="20">
+    <text x="66" y="202">Germany</text>
+    <text x="474" y="202">Yes</text>
+    <text x="554" y="202">No</text>
+    <text x="720" y="202">20 December 2026</text>
+  </g>
+  <circle cx="456" cy="195" r="8" fill="none" stroke="#0e3a2c" stroke-width="1.5"/>
+  <circle cx="456" cy="195" r="4.5"/>
+  <circle cx="536" cy="195" r="8" fill="none" stroke="#0e3a2c" stroke-width="1.5"/>
+  <text x="66" y="303" font-size="40" font-weight="700" fill="#1b4a9a" textLength="735" lengthAdjust="spacingAndGlyphs">Can return it until 4 January 2027 (7 days left)</text>
+  <path d="M500 322h54.25v64h-54.25z"/>
+  <path fill="none" stroke="#3b6351" d="M66 322l54.25 64M120.25 322l54.25 64M174.5 322l54.25 64M228.75 322l54.25 64M283 322l54.25 64M337.25 322l54.25 64M391.5 322l54.25 64M445.75 322l54.25 64"/>
+  <path fill="none" stroke="#0e3a2c" d="M66 322h868v64h-868M66 322v64M120.25 322v64M174.5 322v64M228.75 322v64M283 322v64M337.25 322v64M391.5 322v64M445.75 322v64M500 322v64M554.25 322v64M608.5 322v64M662.75 322v64M717 322v64M771.25 322v64M825.5 322v64M879.75 322v64M934 322v64"/>
+  <path fill="#1b4a9a" d="M879.75 382h54.25v4h-54.25z"/>
+  <text y="346" font-size="20" class="b"><tspan x="72" class="p">20</tspan><tspan x="126.25" class="p">21</tspan><tspan x="180.5" class="p">22</tspan><tspan x="234.75" class="p">23</tspan><tspan x="289" class="p">24</tspan><tspan x="343.25" class="p">25</tspan><tspan x="397.5" class="p">26</tspan><tspan x="451.75" class="p">27</tspan><tspan x="506" class="t">28</tspan><tspan x="560.25">29</tspan><tspan x="614.5">30</tspan><tspan x="668.75">31</tspan><tspan x="723">1</tspan><tspan x="777.25">2</tspan><tspan x="831.5">3</tspan><tspan x="885.75">4</tspan></text>
+  <text y="376" font-size="12"><tspan x="72" class="p">Arrived</tspan><tspan x="126.25" class="p">Mon</tspan><tspan x="180.5" class="p">Tue</tspan><tspan x="234.75" class="p">Wed</tspan><tspan x="289" class="p">Thu</tspan><tspan x="343.25" class="p">Fri</tspan><tspan x="397.5" class="p">Sat</tspan><tspan x="451.75" class="p">Sun</tspan><tspan x="506" class="t">Today</tspan><tspan x="560.25">Tue</tspan><tspan x="614.5">Wed</tspan><tspan x="668.75">Thu</tspan><tspan x="723">Fri</tspan><tspan x="777.25">Sat</tspan><tspan x="831.5">Sun</tspan><tspan x="885.75">Last day</tspan></text>
+  <text x="66" y="414" font-size="17">Online shoppers can cancel for any reason within 14 days of delivery.</text>
+</svg>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can they return it?</title>
+<meta name="description" content="Look up a customer's legal return and refund rights on an online order, by country, with the last day worked out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e3a2c'/%3E%3Cpath d='M3 13 13 3' stroke='%23dcebdd' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: Archivo;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@6.0.1/files/archivo-latin-wdth-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: light;
+    --paper: #d3e6d6;
+    --sheet: #f3f9f2;
+    --ink: #0e3a2c;
+    --soft: #3b6351;
+    --blue: #1b4a9a;
+    --red: #b3231d;
+    --rule: 1px solid var(--ink);
+    --pad: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 Archivo, "Helvetica Neue", Arial, sans-serif;
+    padding: clamp(1.25rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+  }
+
+  main, footer { margin-inline: auto; max-width: 58rem; }
+
+  h1 {
+    font-size: clamp(3rem, 11vw, 6.5rem);
+    font-stretch: 66%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 0.9;
+  }
+
+  .intro { font-size: 1.1875rem; margin: 1.25rem 0 2rem; max-width: 38rem; }
+
+  /* The page is laid out like a customs label: ruled boxes on tinted paper. */
+  .label { background: var(--sheet); border: 2px solid var(--ink); }
+
+  form { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
+  .box { border: 0; min-width: 0; padding: 0.75rem var(--pad) 0.9rem; }
+  .box + .box { border-left: var(--rule); }
+  .box > label, .box > legend { display: block; float: left; font-weight: 600; padding: 0; width: 100%; }
+  .box > label + *, .box > legend + * { clear: both; }
+
+  select, input[type="date"] {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    height: 2.75rem;
+    width: 100%;
+  }
+  select {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230e3a2c' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right center / 0.8rem no-repeat;
+    padding-right: 1.5rem;
+    text-overflow: ellipsis;
+  }
+
+  .choice { display: flex; gap: 1.25rem; height: 2.75rem; align-items: center; font-size: 1.25rem; }
+  .choice label { align-items: center; cursor: pointer; display: flex; gap: 0.5rem; }
+  .choice input { accent-color: var(--ink); height: 1.15rem; margin: 0; width: 1.15rem; }
+
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  .topic, .end { border-top: var(--rule); padding: 1.4rem var(--pad) 1.6rem; }
+  h2 { font-size: 1.0625rem; font-weight: 600; }
+
+  .answer {
+    font-size: clamp(1.75rem, 4.6vw, 2.75rem);
+    font-stretch: 74%;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0.3rem 0 0.8rem;
+    text-wrap: balance;
+  }
+  .yes { color: var(--blue); }
+  .no { color: var(--red); }
+
+  .topic p:not(.answer), .topic li { max-width: 41rem; }
+  .topic ul { margin-top: 0.6rem; padding-left: 1.1rem; }
+  .topic li { margin-top: 0.3rem; }
+  .topic li::marker { color: var(--soft); }
+  details { margin-top: 0.8rem; }
+  summary { cursor: pointer; font-weight: 600; width: fit-content; }
+
+  /* Days are crossed off like a wall calendar. */
+  .days {
+    border-left: var(--rule);
+    border-top: var(--rule);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+    list-style: none;
+    margin: 0 0 1rem !important;
+    padding: 0 !important;
+  }
+  .days li {
+    border-bottom: var(--rule);
+    border-right: var(--rule);
+    display: flex;
+    flex-direction: column;
+    font-stretch: 74%;
+    height: 4.1rem;
+    justify-content: space-between;
+    line-height: 1;
+    margin: 0;
+    padding: 0.35rem 0.35rem 0.4rem;
+  }
+  .days b { font-size: 1.35rem; font-weight: 600; }
+  .days span { font-size: 0.8125rem; font-stretch: 66%; white-space: nowrap; }
+  .days .past { background: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--soft) 50%, transparent calc(50% + 0.6px)); color: var(--soft); }
+  .days .today { background: var(--ink); color: var(--sheet); }
+  .days .last { box-shadow: inset 0 -4px var(--blue); }
+
+  .end { align-items: start; display: grid; gap: 1rem 2rem; grid-template-columns: 1fr auto; }
+  .end ul { list-style: none; padding: 0; }
+  .end li { margin-top: 0.3rem; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  button {
+    background: var(--ink);
+    border: 0;
+    color: var(--sheet);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    min-width: 11rem;
+    padding: 0.8rem 1.25rem;
+  }
+  button:hover { background: var(--blue); }
+
+  .hint { margin-top: 0.75rem; }
+  .problem { color: var(--red); font-weight: 600; }
+  footer { margin-top: 2rem; }
+
+  @media (max-width: 44rem) {
+    form { grid-template-columns: 1fr; }
+    .box + .box { border-left: 0; border-top: var(--rule); }
+    .end { grid-template-columns: 1fr; }
+    button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Can they return it?</h1>
+  <p class="intro">Pick the customer's country and a date to see what the law gives them on an online order, and until when.</p>
+
+  <div class="label">
+    <form id="form">
+      <div class="box">
+        <label for="country">Customer's country</label>
+        <select id="country"></select>
+      </div>
+      <fieldset class="box">
+        <legend>Has it arrived?</legend>
+        <div class="choice">
+          <label><input type="radio" name="arrived" value="yes" checked> Yes</label>
+          <label><input type="radio" name="arrived" value="no"> No</label>
+        </div>
+      </fieldset>
+      <div class="box">
+        <label for="date" id="date-label">Delivered on</label>
+        <input type="date" id="date">
+      </div>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </div>
+  <p class="hint" id="hint" hidden>This is an example. Change the country or the date to check your own order.</p>
+</main>
+
+<footer>
+  <p>General information, not legal advice. Shops can always offer more than the law asks for.</p>
+  <p id="contribute" hidden>Is your country missing, or a rule out of date? <a>Fix it on GitHub</a>, no coding needed.</p>
+</footer>
+
+<noscript><p class="problem">This page needs JavaScript to look up the rules.</p></noscript>
+
+<script type="module">
+  import { addDays, applyRules, countryName, formatDate, parseDate } from './src/core.js';
+  import { TOPICS, headline, longDate, sourcesOf, topicsFor, toText } from './src/text.js';
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('form');
+
+  function el(tag, props = {}, ...children) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children.filter((child) => child != null));
+    return node;
+  }
+
+  const files = new Map();
+  async function readJson(name) {
+    if (!files.has(name)) {
+      const response = await fetch(`data/${name}.json`);
+      if (!response.ok) throw new Error(`data/${name}.json did not load`);
+      files.set(name, await response.json());
+    }
+    return files.get(name);
+  }
+
+  const TONE = { open: 'yes', waiting: 'yes', closed: 'no', overdue: 'no', 'no-right': 'no' };
+  const WEEKDAY = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' });
+
+  // Stops a date from breaking over two lines.
+  const keepDatesTogether = (text) => text.replace(/(\d+) ([A-Z][a-z]+) (\d{4})/g, '$1\u00a0$2\u00a0$3');
+
+  // One box per day, from delivery to the last day.
+  function calendar(rule, result) {
+    if (!result.delivered || !rule.lastDay) return null;
+    const first = parseDate(result.delivered);
+    const last = parseDate(rule.lastDay);
+    const today = parseDate(result.asOf);
+    const boxes = [];
+    for (let day = first; day <= last; day = addDays(day, 1)) {
+      const isToday = +day === +today;
+      const caption = isToday ? 'Today' : +day === +first ? 'Arrived' : +day === +last ? 'Last day' : WEEKDAY.format(day);
+      const state = [day < today && 'past', isToday && 'today', +day === +last && 'last'].filter(Boolean).join(' ');
+      boxes.push(el('li', { className: state }, el('b', {}, String(day.getUTCDate())), el('span', {}, caption)));
+    }
+    const list = el('ol', { className: 'days' }, ...boxes);
+    list.setAttribute('aria-hidden', 'true'); // the answer above already says this in words
+    return list;
+  }
+
+  function topic(name, result) {
+    const rule = result[name];
+    return el('section', { className: 'topic' },
+      el('h2', {}, TOPICS[name]),
+      el('p', { className: `answer ${TONE[rule.status] ?? ''}` }, keepDatesTogether(headline(name, rule))),
+      name === 'changedMind' ? calendar(rule, result) : null,
+      el('p', {}, rule.summary),
+      rule.notes.length ? el('ul', {}, ...rule.notes.map((note) => el('li', {}, note))) : null,
+      rule.notCovered
+        ? el('details', {}, el('summary', {}, 'What this does not apply to'),
+            el('ul', {}, ...rule.notCovered.map((item) => el('li', {}, item))))
+        : null,
+    );
+  }
+
+  function ending(result) {
+    const button = el('button', { type: 'button' }, 'Copy this answer');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(toText(result));
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Your browser blocked copying';
+      }
+      setTimeout(() => { button.textContent = 'Copy this answer'; }, 2500);
+    });
+    const links = sourcesOf(result).map(({ title, url }) => el('li', {}, el('a', { href: url }, title)));
+    return el('section', { className: 'end' },
+      el('div', {}, el('h2', {}, `Sources, checked on ${longDate(result.reviewed)}`), el('ul', {}, ...links)),
+      button,
+    );
+  }
+
+  async function render() {
+    const country = $('country').value;
+    const arrived = form.elements.arrived.value === 'yes';
+    const date = $('date').value;
+    $('date-label').textContent = arrived ? 'Delivered on' : 'Ordered on';
+    try {
+      const index = await readJson('index');
+      const rules = await readJson(index[country]);
+      const result = applyRules(rules, { country, [arrived ? 'delivered' : 'ordered']: date || undefined });
+      $('result').replaceChildren(...topicsFor(result).map((name) => topic(name, result)), ending(result));
+    } catch (error) {
+      $('result').replaceChildren(
+        el('section', { className: 'topic' },
+          el('p', { className: 'problem' }, `The rules did not load. Check your connection and reload the page. (${error.message})`)),
+      );
+    }
+  }
+
+  function remember() {
+    const query = new URLSearchParams({ country: $('country').value, arrived: form.elements.arrived.value });
+    if ($('date').value) query.set('date', $('date').value);
+    history.replaceState(null, '', `?${query}`);
+    $('hint').hidden = true;
+  }
+
+  async function start() {
+    const index = await readJson('index');
+    const options = Object.keys(index)
+      .map((code) => ({ code, name: countryName(code) }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    $('country').append(...options.map(({ code, name }) => el('option', { value: code }, name)));
+
+    // A shared link such as ?country=AU&arrived=no&date=2026-12-01 opens the same answer.
+    const query = new URLSearchParams(location.search);
+    const isExample = !index[query.get('country')];
+    $('country').value = isExample ? 'DE' : query.get('country');
+    form.elements.arrived.value = query.get('arrived') === 'no' ? 'no' : 'yes';
+    const now = new Date();
+    const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    $('date').value = isExample ? formatDate(addDays(today, -8)) : query.get('date') ?? '';
+    $('hint').hidden = !isExample;
+
+    // On GitHub Pages the address tells us where the project lives.
+    const owner = /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1];
+    if (owner) {
+      const project = location.pathname.split('/')[1];
+      $('contribute').querySelector('a').href = `https://github.com/${owner}/${project}/issues/new/choose`;
+      $('contribute').hidden = false;
+    }
+
+    form.addEventListener('input', () => { remember(); render(); });
+    form.addEventListener('submit', (event) => event.preventDefault());
+    await render();
+  }
+
+  start();
+</script>
+</body>
+</html>

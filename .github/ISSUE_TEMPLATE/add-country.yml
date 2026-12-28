@@ -1,0 +1,35 @@
+name: Add a country
+description: Share the rules for a country that is missing. No coding needed.
+title: "Add "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: textarea
+    id: changed-mind
+    attributes:
+      label: Can online shoppers send something back because they changed their mind?
+      description: For how many days, and counted from when? "No" is a useful answer too.
+    validations:
+      required: true
+  - type: textarea
+    id: faulty
+    attributes:
+      label: What if the item is faulty or not as described?
+      description: How long is it covered, and does the customer get a repair, a replacement or a refund?
+  - type: textarea
+    id: late
+    attributes:
+      label: What if the order never arrives?
+      description: How long does the shop have to deliver it?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: Links to the law, a government page or the consumer protection authority. Any language is fine.
+    validations:
+      required: true

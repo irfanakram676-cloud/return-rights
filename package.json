@@ -1,0 +1,48 @@
+{
+  "name": "return-rights",
+  "version": "0.1.0",
+  "description": "A customer's legal return and refund rights by country, with the last day worked out. For support teams and shop software.",
+  "keywords": [
+    "returns",
+    "refunds",
+    "consumer-rights",
+    "customer-support",
+    "customer-service",
+    "ecommerce",
+    "cooling-off-period",
+    "right-of-withdrawal"
+  ],
+  "license": "MIT",
+  "homepage": "https://irfanakram676-cloud.github.io/return-rights/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/irfanakram676-cloud/return-rights.git"
+  },
+  "bugs": "https://github.com/irfanakram676-cloud/return-rights/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./core": "./src/core.js",
+    "./text": "./src/text.js",
+    "./data/*.json": "./data/*.json"
+  },
+  "bin": {
+    "return-rights": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "data"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "index": "node scripts/build-index.js"
+  }
+}

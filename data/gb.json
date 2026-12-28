@@ -1,0 +1,72 @@
+{
+  "name": "United Kingdom",
+  "countries": ["GB"],
+  "reviewed": "2026-12-28",
+  "changedMind": {
+    "right": true,
+    "days": 14,
+    "summary": "Online, mail and phone customers can cancel for any reason within 14 days of delivery.",
+    "notes": [
+      "Once they tell the shop, the customer has another 14 days to send the item back.",
+      "The customer pays the return postage, unless the shop agreed to pay or did not mention the cost before the sale.",
+      "The shop must refund the price and standard delivery within 14 days of getting the item back.",
+      "The customer can try the item as they would in a shop. The refund can be reduced only if it was used beyond that or damaged.",
+      "If the shop never told the customer about this right, they can cancel for up to 12 months longer."
+    ],
+    "notCovered": [
+      "personalised or custom-made items",
+      "perishable items such as food or flowers",
+      "newspapers and magazines",
+      "unwrapped CDs, DVDs or software",
+      "sealed health or hygiene items that have been opened"
+    ],
+    "sources": [
+      {
+        "title": "GOV.UK, Accepting returns and giving refunds",
+        "url": "https://www.gov.uk/accepting-returns-and-giving-refunds"
+      },
+      {
+        "title": "Consumer Contracts Regulations 2013, regulation 30",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30"
+      },
+      {
+        "title": "Consumer Contracts Regulations 2013, regulation 35",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/35"
+      }
+    ]
+  },
+  "faulty": {
+    "right": true,
+    "years": 6,
+    "fullRefundDays": 30,
+    "summary": "A faulty item, or one that is not as described, can be rejected for a full refund for 30 days. After that the shop can repair or replace it first.",
+    "notes": [
+      "If a repair or replacement does not solve it, the customer can still reject the item.",
+      "In the first 6 months the shop must repair or replace it, unless it can prove the item was not faulty when it was sold. After that it can ask the customer for proof.",
+      "The time limit for a claim is up to 6 years, or 5 years in Scotland."
+    ],
+    "sources": [
+      {
+        "title": "GOV.UK, Accepting returns and giving refunds",
+        "url": "https://www.gov.uk/accepting-returns-and-giving-refunds"
+      },
+      {
+        "title": "Consumer Rights Act 2015, section 22",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/22"
+      }
+    ]
+  },
+  "late": {
+    "right": true,
+    "days": 30,
+    "action": "deliver",
+    "summary": "Unless another date was agreed, the shop must deliver within 30 days of the order.",
+    "notes": [],
+    "sources": [
+      {
+        "title": "GOV.UK, Online and distance selling",
+        "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+      }
+    ]
+  }
+}

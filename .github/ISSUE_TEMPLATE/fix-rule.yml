@@ -1,0 +1,24 @@
+name: Correct a rule
+description: Report a rule that is wrong or out of date.
+title: "Correct "
+labels: ["bug"]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official source
+      description: A link to the law, a government page or the consumer protection authority.
+    validations:
+      required: true

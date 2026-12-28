@@ -1,0 +1,79 @@
+{
+  "name": "European Union",
+  "countries": [
+    "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES",
+    "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU",
+    "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"
+  ],
+  "reviewed": "2026-12-28",
+  "changedMind": {
+    "right": true,
+    "days": 14,
+    "movesToWeekday": true,
+    "summary": "Online shoppers can cancel for any reason within 14 days of delivery.",
+    "notes": [
+      "If day 14 is not a working day, the period runs to the next working day. Weekends are worked out here, public holidays are not.",
+      "Once they cancel, the customer has 14 days to send the item back.",
+      "The customer pays the return postage, unless the shop offered to pay or did not mention the cost before the sale.",
+      "The shop has 14 days from the cancellation to refund the price and standard delivery. It can wait until the item, or proof that it was sent, arrives.",
+      "If the shop never told the customer about this right, the period runs 12 months longer."
+    ],
+    "notCovered": [
+      "custom-made or personalised items",
+      "goods that spoil quickly",
+      "sealed health or hygiene goods opened after delivery",
+      "sealed music, films or software opened after delivery",
+      "newspapers and magazines, except subscriptions",
+      "tickets, hotels, car hire or catering booked for a set date"
+    ],
+    "sources": [
+      {
+        "title": "Your Europe, Returns",
+        "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
+      },
+      {
+        "title": "Directive 2011/83/EU on consumer rights, articles 9 to 18",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+      }
+    ]
+  },
+  "faulty": {
+    "right": true,
+    "years": 2,
+    "minimum": true,
+    "summary": "A faulty item, or one that is not as described, is covered for at least 2 years from delivery.",
+    "notes": [
+      "The shop must first repair or replace it for free. If that is impossible, takes too long or causes the customer real trouble, they get some or all of their money back.",
+      "In the first year the fault is assumed to have been there from the start, unless the shop proves otherwise. In some countries this lasts 2 years.",
+      "Some countries give more than 2 years. The source below has a page for each country.",
+      "For second-hand goods, some countries let the shop and the customer agree on less than 2 years, but never less than 1.",
+      "The shop pays to return a faulty item."
+    ],
+    "sources": [
+      {
+        "title": "Your Europe, Guarantees",
+        "url": "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_en.htm"
+      },
+      {
+        "title": "Your Europe, Returns",
+        "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
+      }
+    ]
+  },
+  "late": {
+    "right": true,
+    "days": 30,
+    "action": "deliver",
+    "summary": "Unless another date was agreed, the shop must deliver within 30 days of the order.",
+    "notes": [
+      "If it is late, the customer should first give the shop a reasonable extra time to deliver. If that passes too, they can cancel and get all their money back.",
+      "They can cancel straight away if the delivery date was essential or the shop refuses to deliver."
+    ],
+    "sources": [
+      {
+        "title": "Directive 2011/83/EU on consumer rights, articles 9 to 18",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+      }
+    ]
+  }
+}
